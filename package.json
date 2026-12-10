@@ -1,0 +1,16 @@
+{
+  "name": "skybook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SkyBook airline reservation system",
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "test": "npm test --prefix server",
+    "seed:admin": "npm run seed:admin --prefix server",
+    "seed:flights": "npm run seed:flights --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
