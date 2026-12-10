@@ -2,7 +2,7 @@
 
 **Assessment date:** 2026-12-10
 **Product under test:** Code0 VS Code extension (`frigga.code0`; display name shown in VS Code: CodeZero)
-**Test repository:** SkyBook, a public sample repository; not the product under test.
+**Test repository:** Public SkyBook repository, used as test data rather than the product under test.
 
 ## Environment inventory
 
@@ -12,30 +12,29 @@
 | Visual Studio Code | 1.148.0, x64; commit `661626d0e72f97806550790a98fb87116c9db825` |
 | Code0 extension | `frigga.code0` version `2.3.0`, returned by the VS Code extension list |
 | Installation method | Not recorded. The extension is installed in the inspected VS Code profile. |
-| Activation | CodeZero activity-bar view was opened successfully. |
+| Activation | CodeZero activity-bar view opened successfully. |
 | Onboarding/authentication outcome | Not recorded. No authentication workflow was submitted or verified. |
 | Selected public repository | `https://github.com/Saivenkat2005/frigga-cloud-mern-skybook` |
-| Public repository branch | `main` |
-| Public repository commit observed | `78aa76e0db78ccc8f073788d283dc585f2ef022e` |
+| Public repository branch and commit | `main`, `10a9c0359d862a23f3ef73d104e12fc1c1524037` |
 | GitHub observation date | 2026-12-10 |
-| Local VS Code workspace | Not recorded in this published report. |
-| Local Git metadata | The inspected project directory was not a checkout of the selected public GitHub commit; no local remote or commit SHA was recorded and the project files appeared untracked. |
-| CodeZero repository/index state | One open workspace is listed; the open folder is reported as “not indexed by CodeZero.” The view says indexing is needed for chat to answer about the repository. |
-| Network/service conditions | Public GitHub repository metadata and README were retrievable through GitHub tooling. CodeZero service connectivity was not independently tested; no CodeZero prompt was submitted. |
-| Other environment details | Not recorded. |
+| Original VS Code workspace | The opened folder is not the GitHub checkout and has no remote. It contains `.env`; its contents were not inspected and the folder was not shared. |
+| Separate clean clone | `C:\Resume\FRigga\Project-github`, branch `main`, matching the pinned commit and using the expected GitHub remote. No `.env`, `node_modules`, or generated build output was present. |
+| CodeZero repository/index state | The original open workspace remained unindexed. The separate clean public clone was listed as indexed with 65 files. |
+| Network/service conditions | Public GitHub metadata was retrievable. CodeZero indexing completed; no repository Q&A prompt was submitted, so answer-service behavior was not evaluated. |
 
 ## Data handling
 
-The local workspace contains a `.env` file. Its contents were not inspected for this assessment. Do not upload or index the current workspace as-is. Any future Code0 indexing test must use a clean copy of the specified public repository and explicitly exclude `.env`, credentials, private tokens, personal information, and generated local data. Approval is required before adding a repository to the CodeZero team graph because that action changes cloud access and indexes repository content.
+Only the separate clean public clone was added to the CodeZero graph. The original workspace, which contains `.env`, was not indexed. The clone was checked for `.env`, `node_modules`, and generated build output before indexing. No credentials or private environment values were included in the repository content submitted for indexing.
 
 ## Setup outcome
 
-The extension's presence and view activation were verified. Repository-aware testing is **blocked pending authorization to index a clean public-repository copy**. Authentication, onboarding, and CodeZero AI responses remain unverified. These are not treated as defects.
+Extension presence, view activation, index-state reporting, and indexing of the clean public clone were verified. The clone's 65-file index is a setup result only. Authentication, onboarding details, repository Q&A, and CodeZero AI responses remain unverified; no product defect is inferred from those untested areas.
 
 ## Evidence
 
 - `EV-001`: VS Code CLI extension listing returned `frigga.code0@2.3.0`.
 - `EV-002`: CodeZero activity-bar view opened in the selected VS Code window.
-- `EV-003`: CodeZero Files view reported one open workspace and “not indexed by CodeZero”; it offered adding a repository to the team's graph for indexing.
+- `EV-003`: CodeZero identified the original open workspace as having no remote and not indexed.
 - `EV-004`: Public GitHub branch and commit metadata read; see repository link and SHA above.
+- `EV-005`: CodeZero listed the separate clean public clone as indexed with 65 files.
 - No screenshot or recording has been exported. See [Evidence Index](./Evidence-Index.md).

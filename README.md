@@ -122,14 +122,14 @@ The SkyBook application and Code0 assessment are separate test subjects:
 
 - The SkyBook API integration suite previously completed with **6 passing tests**, and the frontend production build succeeded. These checks validate the sample application only.
 - For Code0, the extension was observed in the installed-extension list and its CodeZero view opened. The workspace was reported as not indexed. No repository-aware AI prompts were executed, so no Code0 response accuracy or product-quality conclusion is claimed.
-- The detailed assessment currently records **30 designed cases: 3 passed setup checks, 1 blocked indexing case, 0 failed, and 26 not executed**. See the [execution report](./docs/Test-Execution-Report.md) and [coverage matrix](./docs/Scenario-Coverage-Matrix.md).
+- The detailed assessment currently records **30 designed cases: 4 passed setup checks, 0 blocked, 0 failed, and 26 not run**. The clean public clone is indexed with 65 files, but no repository Q&A prompt has been submitted. See the [execution report](./docs/Test-Execution-Report.md), [coverage matrix](./docs/Scenario-Coverage-Matrix.md), and [30-case suite](./docs/Code0-QA-Test-Cases.md).
 
 ## Known limitations and future improvements
 
 - No live airline inventory or airline-provider integration.
 - No payment gateway; no external charge, refund, or settlement is represented.
 - Round trips are handled as separate one-way legs with separate bookings/PNRs.
-- Code0 repository-aware QA is pending approval to index a clean public-repository checkout; the current local workspace must not be uploaded as-is.
+- Code0 has indexed a separate clean public-repository checkout; the original local workspace must not be uploaded as-is. Repository-aware QA remains unexecuted because no Code0 Q&A prompts have been submitted.
 - Future improvements may include completing authorized Code0 execution, capturing consent-safe evidence, and adding a real payment provider only with a documented integration and sandbox.
 
 ## Code0 AI-assisted development activities
@@ -138,7 +138,7 @@ No genuine Code0 development prompts or responses were captured during this asse
 
 ## Independent review and understanding
 
-The environment and Code0 view activation were independently observed. SkyBook source files, API route definitions, model relationships, Docker setup, and its application-level test/build results were reviewed separately from Code0. Repository-aware Code0 answers remain unverified because no prompt was submitted. See the [environment report](./docs/Environment-Setup.md), [test plan](./docs/Test-Plan.md), and [final assessment](./docs/Final-Assessment-Summary.md).
+The environment, Code0 view activation, clean-clone index, and SkyBook source were independently observed. SkyBook source files, API route definitions, model relationships, Docker setup, and its application-level test/build results were reviewed separately from Code0. Repository-aware Code0 answers remain unverified because no prompt was submitted. See the [environment report](./docs/Environment-Setup.md), [test plan](./docs/Test-Plan.md), and [final assessment](./docs/Final-Assessment-Summary.md).
 
 ## Code0 QA assessment deliverables
 
@@ -146,11 +146,13 @@ The environment and Code0 view activation were independently observed. SkyBook s
 |---|---|
 | Environment and setup report | [docs/Environment-Setup.md](./docs/Environment-Setup.md) |
 | Test plan | [docs/Test-Plan.md](./docs/Test-Plan.md) |
-| 30 detailed test cases (Excel) | [test-cases/Code0-Test-Cases.xlsx](./test-cases/Code0-Test-Cases.xlsx) |
-| Workbook generator | [test-cases/Generate-Test-Workbook.ps1](./test-cases/Generate-Test-Workbook.ps1) |
+| Earlier 30-case workbook draft (not the current status source) | [test-cases/Code0-Test-Cases.xlsx](./test-cases/Code0-Test-Cases.xlsx) |
+| Generator for the earlier workbook draft | [test-cases/Generate-Test-Workbook.ps1](./test-cases/Generate-Test-Workbook.ps1) |
+| Current 30-case test suite and actual statuses | [docs/Code0-QA-Test-Cases.md](./docs/Code0-QA-Test-Cases.md) |
 | Scenario coverage | [docs/Scenario-Coverage-Matrix.md](./docs/Scenario-Coverage-Matrix.md) |
 | Execution report | [docs/Test-Execution-Report.md](./docs/Test-Execution-Report.md) |
-| Bug reports and triage | [docs/Bug-Reports.md](./docs/Bug-Reports.md) |
+| Bug reports and triage | [docs/Code0-Bug-Reports.md](./docs/Code0-Bug-Reports.md) |
+| Current test summary | [docs/Code0-Test-Summary.md](./docs/Code0-Test-Summary.md) |
 | Evidence index | [docs/Evidence-Index.md](./docs/Evidence-Index.md) |
 | Code0 usage reflection | [docs/Code0-Usage-Reflection.md](./docs/Code0-Usage-Reflection.md) |
 | Final assessment summary | [docs/Final-Assessment-Summary.md](./docs/Final-Assessment-Summary.md) |

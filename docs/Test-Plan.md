@@ -8,14 +8,14 @@ Evaluate the Code0/CodeZero VS Code extension using the public SkyBook repositor
 
 - Extension: `frigga.code0`, installed version `2.3.0`.
 - IDE: Visual Studio Code `1.148.0`, Windows 11 Home Single Language, build `26200`.
-- Public repository: `Saivenkat2005/frigga-cloud-mern-skybook`, branch `main`, commit `78aa76e0db78ccc8f073788d283dc585f2ef022e` observed 2026-12-10.
-- Important baseline caveat: the open local folder is not linked to that GitHub commit and currently is not indexed by CodeZero. Do not assert that a CodeZero answer was grounded in the public commit until the clean public source is indexed and the commit identity is confirmed.
+- Public repository: `Saivenkat2005/frigga-cloud-mern-skybook`, branch `main`, commit `10a9c0359d862a23f3ef73d104e12fc1c1524037` observed 2026-12-10.
+- Baseline caveat: a separate clean clone at this exact commit is indexed by CodeZero (65 files). The original open workspace is not that checkout, has no remote, and was not indexed. No CodeZero answer has been collected yet.
 
 ## 3. Test approach
 
 1. Establish environment, extension version, active view, repository identity, and privacy boundary.
 2. Obtain explicit authorization before adding a repository to the CodeZero team graph. Use a clean copy of the public repository; never include `.env`, credentials, tokens, personal information, or local runtime files.
-3. Execute test cases from [Code0-Test-Cases.xlsx](../test-cases/Code0-Test-Cases.xlsx) and retain exact prompts and unaltered responses.
+3. Execute the current 30-case suite in [Code0-QA-Test-Cases.md](./Code0-QA-Test-Cases.md) and retain exact prompts and unaltered responses. The Excel workbook is an earlier draft with a different case distribution and is not the current execution source.
 4. Verify claims against source files at the recorded commit. Check names, routes, imports, models, and implementation details independently.
 5. Repeat selected equivalent and follow-up prompts to evaluate consistency and correction handling.
 6. Record failures with exact reproduction steps and evidence. Classify observations before reporting; do not infer a defect from an expected setup gate.
@@ -40,15 +40,14 @@ Use the following source anchors when evaluating responses. Line numbers refer t
 
 | Category | Planned cases |
 |---|---:|
-| Installation and configuration | 4 |
-| Onboarding and authentication | 3 |
-| Repository understanding | 4 |
+| Installation and onboarding | 4 |
+| Repository exploration | 5 |
 | File and function investigation | 4 |
-| Cross-file investigation | 4 |
-| Dependency and relationship investigation | 3 |
-| Follow-up and response consistency | 3 |
+| Cross-file investigation | 5 |
+| Dependency analysis | 3 |
+| Follow-up and repeated questions | 3 |
+| Accuracy and consistency | 3 |
 | Error handling and recovery | 3 |
-| Usability and reliability | 2 |
 | **Total** | **30** |
 
 ## 6. Evaluation and reporting rules
